@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Internship Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Applications",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/applications"
+      }
+    },
+    {
+      "name": "Get Application By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/applications/1"
+      }
+    },
+    {
+      "name": "Create Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Amazon\",\n  \"role\": \"Software Development Intern\",\n  \"platform\": \"Company Careers Page\",\n  \"status\": \"APPLIED\",\n  \"appliedDate\": \"2026-06-10\",\n  \"notes\": \"Need to prepare Java basics and project explanation.\"\n}"
+        },
+        "url": "http://localhost:8080/api/applications"
+      }
+    },
+    {
+      "name": "Update Application",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Amazon\",\n  \"role\": \"Software Development Intern\",\n  \"platform\": \"Company Careers Page\",\n  \"status\": \"SHORTLISTED\",\n  \"appliedDate\": \"2026-06-10\",\n  \"notes\": \"Shortlisted. Prepare hiring manager round.\"\n}"
+        },
+        "url": "http://localhost:8080/api/applications/1"
+      }
+    },
+    {
+      "name": "Delete Application",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/applications/1"
+      }
+    },
+    {
+      "name": "Filter By Status",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/applications/status/SHORTLISTED"
+      }
+    },
+    {
+      "name": "Search By Company",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/applications/search?companyName=amazon"
+      }
+    }
+  ]
+}
